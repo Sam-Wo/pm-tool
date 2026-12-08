@@ -115,13 +115,13 @@ Status values: `"complete"` | `"in_progress"` | `"upcoming"`
 ### CROs (static — read-only table)
 ```js
 [
-  { id:1, name:"Lonza Biologics",    type:"CMC / Manufacturing",    value:4200000, status:"active",   deliverable:"GMP drug substance (ADC)",        due:"2025-08-30", owner:"Dr. Marcus Webb"  },
-  { id:2, name:"Charles River Labs", type:"GLP Toxicology",         value:2800000, status:"active",   deliverable:"Rat & NHP GLP tox studies",       due:"2025-10-15", owner:"Dr. Priya Sharma" },
-  { id:3, name:"WuXi AppTec",        type:"Bioanalytical / PK",     value:850000,  status:"active",   deliverable:"PK/PD & ADA assay development",   due:"2025-12-01", owner:"Dr. Priya Sharma" },
-  { id:4, name:"Abzena",             type:"ADC Conjugation",        value:1200000, status:"complete", deliverable:"ADC conjugation & analytics",     due:"2025-01-15", owner:"Dr. Lin Zhang"    },
-  { id:5, name:"SGS Novascreen",     type:"Analytical / QC",        value:620000,  status:"active",   deliverable:"Release & stability testing",     due:"2025-09-01", owner:"Dr. Marcus Webb"  },
-  { id:6, name:"ICON plc",           type:"Clinical CRO",           value:6500000, status:"pending",  deliverable:"Phase I trial management",        due:"2026-06-01", owner:"TBD"              },
-  { id:7, name:"Covance / Labcorp",  type:"Central Lab (Clinical)", value:900000,  status:"pending",  deliverable:"Clinical sample processing",      due:"2026-06-01", owner:"TBD"              },
+  { id:1, name:"Vendor A", type:"CMC / Manufacturing",    value:4200000, status:"active",   deliverable:"GMP drug substance (ADC)",        due:"2025-08-30", owner:"Dr. Marcus Webb"  },
+  { id:2, name:"Vendor B", type:"GLP Toxicology",         value:2800000, status:"active",   deliverable:"Rat & NHP GLP tox studies",       due:"2025-10-15", owner:"Dr. Priya Sharma" },
+  { id:3, name:"Vendor C", type:"Bioanalytical / PK",     value:850000,  status:"active",   deliverable:"PK/PD & ADA assay development",   due:"2025-12-01", owner:"Dr. Priya Sharma" },
+  { id:4, name:"Vendor D", type:"ADC Conjugation",        value:1200000, status:"complete", deliverable:"ADC conjugation & analytics",     due:"2025-01-15", owner:"Dr. Lin Zhang"    },
+  { id:5, name:"Vendor E", type:"Analytical / QC",        value:620000,  status:"active",   deliverable:"Release & stability testing",     due:"2025-09-01", owner:"Dr. Marcus Webb"  },
+  { id:6, name:"Vendor F", type:"Clinical CRO",           value:6500000, status:"pending",  deliverable:"Phase I trial management",        due:"2026-06-01", owner:"TBD"              },
+  { id:7, name:"Vendor G", type:"Central Lab (Clinical)", value:900000,  status:"pending",  deliverable:"Clinical sample processing",      due:"2026-06-01", owner:"TBD"              },
 ]
 ```
 
@@ -141,13 +141,13 @@ Status values: `"complete"` | `"in_progress"` | `"upcoming"`
 ### Tasks (stateful — fully editable)
 ```js
 [
-  { id:1, title:"Finalize GLP NHP tox protocol with CRL",       due:"2025-06-20", priority:"high",   assignee:"Dr. Priya Sharma", status:"in_progress", stage:"IND",     budget:12000, notes:"Align on sampling timepoints. Confirm NHP BW <4 kg." },
-  { id:2, title:"Review Lonza CMC batch manufacturing record",   due:"2025-06-30", priority:"high",   assignee:"Dr. Marcus Webb",  status:"in_progress", stage:"IND",     budget:0,     notes:"Batch # LB-2025-0442. Check yield, endotoxin, DAR." },
+  { id:1, title:"Finalize GLP NHP tox protocol with Vendor B",       due:"2025-06-20", priority:"high",   assignee:"Dr. Priya Sharma", status:"in_progress", stage:"IND",     budget:12000, notes:"Align on sampling timepoints. Confirm NHP BW <4 kg." },
+  { id:2, title:"Review Vendor A CMC batch manufacturing record",   due:"2025-06-30", priority:"high",   assignee:"Dr. Marcus Webb",  status:"in_progress", stage:"IND",     budget:0,     notes:"Batch # LB-2025-0442. Check yield, endotoxin, DAR." },
   { id:3, title:"Submit Pre-IND briefing document (FDA)",        due:"2025-07-15", priority:"high",   assignee:"Kate Morrison",    status:"pending",     stage:"IND",     budget:8000,  notes:"Include updated NHP safety data + CMC overview." },
-  { id:4, title:"ICON RFP evaluation and shortlist",             due:"2025-07-01", priority:"medium", assignee:"James O'Brien",    status:"in_progress", stage:"Phase I", budget:5000,  notes:"3 proposals received: ICON, PRA, Syneos." },
+  { id:4, title:"Vendor F RFP evaluation and shortlist",             due:"2025-07-01", priority:"medium", assignee:"James O'Brien",    status:"in_progress", stage:"Phase I", budget:5000,  notes:"3 proposals received: Vendor F, Vendor H, Vendor I." },
   { id:5, title:"Initiate 3-month stability study interim",      due:"2025-07-10", priority:"medium", assignee:"Dr. Marcus Webb",  status:"pending",     stage:"IND",     budget:48000, notes:"Conditions: 4°C, 25°C/60% RH, -70°C." },
   { id:6, title:"Q2 board program review presentation",          due:"2025-06-25", priority:"high",   assignee:"Dr. Sarah Chen",   status:"pending",     stage:"All",     budget:0,     notes:"30-min slot. Include IND timeline and budget bridge." },
-  { id:7, title:"Bioanalytical method validation report (WuXi)", due:"2025-08-01", priority:"medium", assignee:"Dr. Priya Sharma", status:"pending",     stage:"IND",     budget:22000, notes:"Full validation per FDA 2018 BA/BE guidance." },
+  { id:7, title:"Bioanalytical method validation report (Vendor C)", due:"2025-08-01", priority:"medium", assignee:"Dr. Priya Sharma", status:"pending",     stage:"IND",     budget:22000, notes:"Full validation per FDA 2018 BA/BE guidance." },
   { id:8, title:"Update integrated development plan (IDP)",      due:"2025-07-30", priority:"low",    assignee:"James O'Brien",    status:"pending",     stage:"All",     budget:0,     notes:"Incorporate revised IND timeline and Phase I design." },
 ]
 ```

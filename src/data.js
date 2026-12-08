@@ -400,7 +400,7 @@ export const BUDGET = {
 export const CROS = [
   {
     id: 1,
-    name: "Lonza Biologics",
+    name: "Vendor A",
     type: "CMC / Manufacturing",
     value: 4_200_000,
     status: "active",
@@ -410,7 +410,7 @@ export const CROS = [
   },
   {
     id: 2,
-    name: "Charles River Labs",
+    name: "Vendor B",
     type: "GLP Toxicology",
     value: 2_800_000,
     status: "active",
@@ -420,7 +420,7 @@ export const CROS = [
   },
   {
     id: 3,
-    name: "WuXi AppTec",
+    name: "Vendor C",
     type: "Bioanalytical / PK",
     value: 850_000,
     status: "active",
@@ -430,7 +430,7 @@ export const CROS = [
   },
   {
     id: 4,
-    name: "Abzena",
+    name: "Vendor D",
     type: "ADC Conjugation",
     value: 1_200_000,
     status: "complete",
@@ -440,7 +440,7 @@ export const CROS = [
   },
   {
     id: 5,
-    name: "SGS Novascreen",
+    name: "Vendor E",
     type: "Analytical / QC",
     value: 620_000,
     status: "active",
@@ -450,7 +450,7 @@ export const CROS = [
   },
   {
     id: 6,
-    name: "ICON plc",
+    name: "Vendor F",
     type: "Clinical CRO",
     value: 6_500_000,
     status: "pending",
@@ -460,7 +460,7 @@ export const CROS = [
   },
   {
     id: 7,
-    name: "Covance / Labcorp",
+    name: "Vendor G",
     type: "Central Lab (Clinical)",
     value: 900_000,
     status: "pending",
@@ -495,7 +495,7 @@ export const TEAM = [
 export const SEED_TASKS = [
   {
     id: 1,
-    title: "Finalize GLP NHP tox protocol with CRL",
+    title: "Finalize GLP NHP tox protocol with Vendor B",
     due: "2025-06-20",
     priority: "high",
     assignee: "Person D",
@@ -506,7 +506,7 @@ export const SEED_TASKS = [
   },
   {
     id: 2,
-    title: "Review Lonza CMC batch manufacturing record",
+    title: "Review Vendor A CMC batch manufacturing record",
     due: "2025-06-30",
     priority: "high",
     assignee: "Person C",
@@ -528,14 +528,14 @@ export const SEED_TASKS = [
   },
   {
     id: 4,
-    title: "ICON RFP evaluation and shortlist",
+    title: "Vendor F RFP evaluation and shortlist",
     due: "2025-07-01",
     priority: "medium",
     assignee: "Person B",
     status: "in_progress",
     stage: "Phase I",
     budget: 5_000,
-    notes: "3 proposals received: ICON, PRA, Syneos.",
+    notes: "3 proposals received: Vendor F, Vendor H, Vendor I.",
   },
   {
     id: 5,
@@ -561,7 +561,7 @@ export const SEED_TASKS = [
   },
   {
     id: 7,
-    title: "Bioanalytical method validation report (WuXi)",
+    title: "Bioanalytical method validation report (Vendor C)",
     due: "2025-08-01",
     priority: "medium",
     assignee: "Person D",

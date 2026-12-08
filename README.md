@@ -1,14 +1,31 @@
 # ADC Program Management Tool
 
-Single-page React app for managing one antibody-drug conjugate program end to end, built to [adc-pm-tool-spec.md](adc-pm-tool-spec.md). Pre-populated with example data for **ADX-101** (Trastuzumab-vcMMAE, HER2+ breast / gastric cancer).
+**One antibody-drug conjugate program on one page, from discovery to the clinic.** A single-page React app for the timeline, budget, vendors, team and tasks of a drug program, with a draggable Gantt chart and Excel sync. It runs entirely in the browser: no server, no account, nothing uploaded.
 
-> **Every number in this repository is invented.** ADX-101 is a fictional program, the
-> team are placeholders ("Person A" through "Person G"), and the dates, budgets and
-> contract values are illustrative. The CRO table names real contract research
-> organisations because a realistic example reads better than "Vendor 1", but **none of
-> those contracts, values or delivery dates are real**, and none should be read as
-> describing any actual commercial relationship. Replace the contents of `src/data.js`
-> with your own before using this for anything.
+**[Try it in your browser → sam-wo.github.io/pm-tool](https://sam-wo.github.io/pm-tool/)** · loads with an invented example program; your edits stay in your own browser
+
+![Demo: timeline, overview, budget, vendors, team and tasks, then dark mode](docs/img/demo.gif)
+
+![Overview: stages, activities and milestones on one timeline; six views; Excel sync; no server](docs/img/overview.svg)
+
+> **Every number in this repository is invented.** ADX-101 is a fictional program
+> (Trastuzumab-vcMMAE, HER2+ breast / gastric cancer), the team are placeholders
+> ("Person A" through "Person G"), the vendors are placeholders ("Vendor A" through
+> "Vendor I"), and the dates, budgets and contract values are illustrative. Replace the
+> contents of `src/data.js` with your own before using this for anything.
+
+Built to [adc-pm-tool-spec.md](adc-pm-tool-spec.md).
+
+<table>
+<tr>
+<td><img src="docs/img/timeline.png" alt="Timeline tab with Gantt chart"><br><sub><b>Timeline.</b> Editable stages, activities and milestones with a draggable Gantt chart.</sub></td>
+<td><img src="docs/img/overview.png" alt="Overview tab"><br><sub><b>Overview.</b> KPI cards, upcoming milestones and open tasks.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/img/budget.png" alt="Budget tab"><br><sub><b>Budget.</b> Allocated vs. spend by stage, cumulative burn, per-activity costs.</sub></td>
+<td><img src="docs/img/tasks.png" alt="Tasks tab"><br><sub><b>Tasks.</b> Add, edit, expand and complete tasks.</sub></td>
+</tr>
+</table>
 
 ## Run
 
@@ -18,21 +35,6 @@ npm run dev         # http://localhost:5173
 npm run build       # production bundle in dist/
 npm run standalone  # standalone/ADX-101-PM-Tool.html — one self-contained file
 ```
-
-## Sharing it for feedback
-
-`npm run standalone` produces **`standalone/ADX-101-PM-Tool.html`**, a single ~1 MB file with React, Recharts, and SheetJS inlined. No server, no install: the recipient double-clicks it and the whole tool opens, offline. The build fails rather than shipping if anything is still referenced externally.
-
-How to get it to people:
-
-- **Put it in a Teams channel or SharePoint folder and share the link.** Colleagues download and open it. This is the reliable route. Do not email it as an attachment: Exchange commonly strips `.html` attachments, and a recipient who does get one sees a security warning.
-- Each person's edits are saved in **their own browser** (localStorage) and survive a refresh. The header shows `saved locally HH:MM` with a **reset to example data** link. Nothing is shared or uploaded; two reviewers never see each other's changes. That is fine for collecting reactions, and is the reason this is a feedback build rather than a planning system.
-- The header **✉️ Feedback** button opens a pre-filled email with the current tab and item counts appended. The address is a build setting, `VITE_FEEDBACK_TO`, not a constant in the source — see [.env.example](.env.example). Set it in a local `.env` before running `npm run standalone`, or the button will not appear at all. It is kept out of the source because this tool is mirrored to a public repository, where a hardcoded mailbox would be a published one.
-- Ask reviewers to hit **📤 Export .xlsx** if they want to send back concrete date or cost changes rather than describe them.
-
-Two limits to set expectations on. Opening from `file://` may hide the **🔗 Link Excel File** button, because that API is restricted to secure contexts; the button feature-detects, so it simply will not render and Import / Export still work. And nothing merges: if two people both edit, you are reconciling by hand or by exported workbook.
-
-When IT infrastructure settles, hosting the same code at a URL with a SharePoint list behind it is the path to real multi-user editing. Nothing here blocks that; only the persistence layer would change.
 
 ## Views
 
@@ -134,7 +136,8 @@ spec and the sections above were authoritative only where the bundle was unreada
 What that means in practice:
 
 - **Data is exact.** `src/data.js` was verified by evaluating every literal in the bundle
-  and deep-comparing it against the exports. All 17 activities, 19 milestones, 7 CROs,
+  and deep-comparing it against the exports. (Vendor names were replaced with
+  placeholders afterwards; nothing else in the data was changed.) All 17 activities, 19 milestones, 7 CROs,
   7 team members and 8 tasks match, and the activity budgets still sum to each stage's
   approved amount and to the $28.5M program total.
 - **Strings and numbers were checked against the bundle.** A fidelity checker compared a
@@ -224,6 +227,21 @@ component, because `ui.jsx`'s export list was fixed up front. A `ui-extras.jsx` 
 collapse roughly six copies into one. `excel.js` also carries its own ISO date helpers
 that duplicate `utils.js`.
 
+## Sharing it for feedback
+
+`npm run standalone` produces **`standalone/ADX-101-PM-Tool.html`**, a single ~1 MB file with React, Recharts, and SheetJS inlined. No server, no install: the recipient double-clicks it and the whole tool opens, offline. The build fails rather than shipping if anything is still referenced externally.
+
+How to get it to people:
+
+- **Put it in a Teams channel or SharePoint folder and share the link.** Colleagues download and open it. This is the reliable route. Do not email it as an attachment: Exchange commonly strips `.html` attachments, and a recipient who does get one sees a security warning.
+- Each person's edits are saved in **their own browser** (localStorage) and survive a refresh. The header shows `saved locally HH:MM` with a **reset to example data** link. Nothing is shared or uploaded; two reviewers never see each other's changes. That is fine for collecting reactions, and is the reason this is a feedback build rather than a planning system.
+- The header **✉️ Feedback** button opens a pre-filled email with the current tab and item counts appended. The address is a build setting, `VITE_FEEDBACK_TO`, not a constant in the source — see [.env.example](.env.example). Set it in a local `.env` before running `npm run standalone`, or the button will not appear at all. It is kept out of the source because this tool is mirrored to a public repository, where a hardcoded mailbox would be a published one.
+- Ask reviewers to hit **📤 Export .xlsx** if they want to send back concrete date or cost changes rather than describe them.
+
+Two limits to set expectations on. Opening from `file://` may hide the **🔗 Link Excel File** button, because that API is restricted to secure contexts; the button feature-detects, so it simply will not render and Import / Export still work. And nothing merges: if two people both edit, you are reconciling by hand or by exported workbook.
+
+When IT infrastructure settles, hosting the same code at a URL with a SharePoint list behind it is the path to real multi-user editing. Nothing here blocks that; only the persistence layer would change.
+
 ## Hosting
 
 There is no backend, so any static host will serve it: `npm run build`, publish `dist/`.
@@ -233,6 +251,10 @@ A container recipe is included.
 docker build -t adc-pm-tool --build-arg PM_BASE=/ .
 docker run --rm -p 8080:80 adc-pm-tool
 ```
+
+A GitHub Actions workflow ([.github/workflows/pages.yml](.github/workflows/pages.yml)) builds
+the app with `PM_BASE` set to the repository path and publishes it to GitHub Pages on every
+push to `main`.
 
 `PM_BASE` is the path the app is mounted at, default `/pm/`, which is what a reverse
 proxy serving it at a sub-path wants. Use `/` for the root of a host.
