@@ -1,0 +1,7 @@
+node_modules
+dist
+standalone
+.vite
+*.local
+# The reference bundle is ~1 MB and is not an input to the build.
+ADX-101-PM-Tool.html
